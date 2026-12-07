@@ -176,8 +176,8 @@ Claude model, set through an environment variable so it is easy to change.
 
 Planning. Nothing is built yet.
 
-- [ ] Stage 0: task format, harness, oracle and no-op checks, first batch of tasks
-- [ ] Stage 1: single agent, baseline numbers, failure taxonomy
+- [*] Stage 0: task format, harness, oracle and no-op checks, first batch of tasks
+- [*] Stage 1: single agent, baseline numbers, failure taxonomy
 - [ ] Stage 2: orchestration experiments and findings
 - [ ] Stage 3: LangGraph port and comparison
 - [ ] Stage 4: stretch goals
