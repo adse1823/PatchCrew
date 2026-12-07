@@ -1,0 +1,18 @@
+id: "014-stack-underflow"
+title: "Stack.pop raises IndexError on empty stack instead of returning None"
+issue: |
+  The `Stack.pop` method in `stack.py` raises an `IndexError` when called on
+  an empty stack.  It should return `None` gracefully instead.
+
+  Example:
+    >>> s = Stack()
+    >>> s.pop()
+    IndexError: pop from empty list   # should return None
+
+  `peek()` already handles the empty case correctly — `pop()` should do the same.
+difficulty: medium
+tags:
+  - edge-case
+  - stack
+  - missing-guard
+split: heldout

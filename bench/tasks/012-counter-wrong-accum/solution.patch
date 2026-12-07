@@ -1,0 +1,12 @@
+--- a/counter.py
++++ b/counter.py
+@@ -1,7 +1,5 @@
+ def count_chars(text):
+     """Count character frequencies in text. Returns a dict mapping char -> count."""
+     counts = {}
+-    total = 0
+     for char in text:
+-        total += 1
+-        counts[char] = total
++        counts[char] = counts.get(char, 0) + 1
+     return counts

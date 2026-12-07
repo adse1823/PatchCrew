@@ -1,0 +1,10 @@
+--- a/tag_manager.py
++++ b/tag_manager.py
+@@ -1,4 +1,6 @@
+-def add_tag(item, tags=[]):
++def add_tag(item, tags=None):
+     """Add item to a tag list and return the updated list."""
++    if tags is None:
++        tags = []
+     tags.append(item)
+     return tags

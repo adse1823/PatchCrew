@@ -1,0 +1,8 @@
+--- a/flatten.py
++++ b/flatten.py
+@@ -2,4 +2,4 @@
+     """Flatten an arbitrarily nested list of lists into a single list."""
+     if not nested:
+-        raise ValueError("Cannot flatten an empty list")
++        return []
+     result = []

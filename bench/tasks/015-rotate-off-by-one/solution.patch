@@ -1,0 +1,7 @@
+--- a/list_ops.py
++++ b/list_ops.py
+@@ -5,3 +5,3 @@
+     n = len(lst)
+     k = k % n
+-    return lst[k + 1:] + lst[:k + 1]
++    return lst[k:] + lst[:k]

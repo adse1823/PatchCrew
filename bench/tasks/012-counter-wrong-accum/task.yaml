@@ -1,0 +1,18 @@
+id: "012-counter-wrong-accum"
+title: "count_chars assigns running total instead of per-character count"
+issue: |
+  The `count_chars` function in `counter.py` returns wrong counts for most
+  strings.  Instead of counting how many times each character appears, it
+  assigns each character the total number of characters seen so far.
+
+  Examples:
+    >>> count_chars("hello")
+    {'h': 1, 'e': 2, 'l': 4, 'o': 5}   # should be {'h':1,'e':1,'l':2,'o':1}
+
+    >>> count_chars("abba")
+    {'a': 4, 'b': 3}                     # should be {'a':2,'b':2}
+difficulty: medium
+tags:
+  - wrong-accumulation
+  - counter
+split: tune

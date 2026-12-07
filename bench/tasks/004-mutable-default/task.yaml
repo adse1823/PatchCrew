@@ -1,0 +1,20 @@
+id: "004-mutable-default"
+title: "add_tag accumulates tags across independent calls"
+issue: |
+  The `add_tag` function in `tag_manager.py` behaves unexpectedly when called
+  without an explicit tag list.  Tags added in one call "leak" into the next.
+
+  Example:
+    >>> result1 = add_tag("python")
+    >>> result2 = add_tag("javascript")
+    >>> result1
+    ['python', 'javascript']   # should be ['python']
+    >>> result2
+    ['python', 'javascript']   # should be ['javascript']
+
+  Calling with an explicit list (`add_tag("x", [])`) works correctly.
+difficulty: medium
+tags:
+  - mutable-default-argument
+  - state-leak
+split: tune

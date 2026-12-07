@@ -1,0 +1,17 @@
+id: "002-grade-boundary"
+title: "get_grade returns wrong grade for a score of exactly 90"
+issue: |
+  The `get_grade` function in `grader.py` returns the wrong letter grade when
+  the score is exactly 90.  A score of 90 should earn an "A", but the function
+  returns "B" instead.
+
+  Example:
+    >>> get_grade(90)
+    'B'   # should be 'A'
+
+  Scores above 90 (91, 95, 100) are graded correctly.
+difficulty: easy
+tags:
+  - wrong-comparator
+  - boundary-condition
+split: tune

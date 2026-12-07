@@ -1,0 +1,18 @@
+id: "003-median-odd-index"
+title: "median returns wrong value for odd-length lists"
+issue: |
+  The `median` function in `stats.py` returns the correct result for
+  even-length lists but gives a wrong answer (and sometimes crashes) for
+  odd-length lists.
+
+  Examples:
+    >>> median([1, 2, 3])
+    3          # should be 2 (the middle element)
+
+    >>> median([42])
+    IndexError  # should be 42
+difficulty: easy
+tags:
+  - off-by-one
+  - indexing
+split: tune

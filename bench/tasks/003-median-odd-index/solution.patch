@@ -1,0 +1,8 @@
+--- a/stats.py
++++ b/stats.py
+@@ -7,4 +7,4 @@
+     if n % 2 == 0:
+         return (s[n // 2 - 1] + s[n // 2]) / 2
+     else:
+-        return s[n // 2 + 1]
++        return s[n // 2]

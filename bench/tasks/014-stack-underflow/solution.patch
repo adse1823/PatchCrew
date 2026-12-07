@@ -1,0 +1,11 @@
+--- a/stack.py
++++ b/stack.py
+@@ -8,4 +8,6 @@
+
+     def pop(self):
+-        return self._items.pop()
++        if not self._items:
++            return None
++        return self._items.pop()
+
+     def peek(self):

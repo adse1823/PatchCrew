@@ -1,0 +1,16 @@
+id: "001-top-n-off-by-one"
+title: "top_n_words returns one fewer result than requested"
+issue: |
+  The `top_n_words` function in `word_counter.py` is supposed to return the N
+  most frequent words in a text, but it consistently returns N-1 words instead.
+
+  Example:
+    >>> top_n_words("a b c d e f g", 5)
+    ['a', 'b', 'c', 'd']   # returns 4 words, not 5
+
+  The function exists in word_counter.py.
+difficulty: easy
+tags:
+  - off-by-one
+  - indexing
+split: tune

@@ -1,0 +1,7 @@
+--- a/palindrome.py
++++ b/palindrome.py
+@@ -2,3 +2,3 @@
+     """Return True if s is a palindrome (ignoring case and spaces)."""
+     cleaned = s.lower().replace(" ", "")
+-    return cleaned == s[::-1]
++    return cleaned == cleaned[::-1]

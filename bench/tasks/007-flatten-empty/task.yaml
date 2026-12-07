@@ -1,0 +1,19 @@
+id: "007-flatten-empty"
+title: "flatten raises ValueError on empty lists"
+issue: |
+  The `flatten` function in `flatten.py` raises a ValueError when given an
+  empty list or any nested list that contains an empty sublist.
+
+  Examples:
+    >>> flatten([])
+    ValueError: Cannot flatten an empty list   # should return []
+
+    >>> flatten([[1, 2], [], [3]])
+    ValueError: Cannot flatten an empty list   # should return [1, 2, 3]
+
+  Non-empty flat inputs work correctly.
+difficulty: medium
+tags:
+  - edge-case
+  - empty-input
+split: tune

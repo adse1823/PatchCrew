@@ -1,0 +1,9 @@
+--- a/grader.py
++++ b/grader.py
+@@ -1,5 +1,5 @@
+ def get_grade(score):
+     """Return letter grade for a numeric score (0-100)."""
+-    if score > 90:
++    if score >= 90:
+         return "A"
+     elif score >= 80:

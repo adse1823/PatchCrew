@@ -1,0 +1,15 @@
+id: "006-sort-direction"
+title: "top_players returns lowest-scoring players instead of highest"
+issue: |
+  The `top_players` function in `leaderboard.py` is supposed to return the
+  highest-scoring players, but it returns the lowest-scoring ones instead.
+
+  Example:
+    >>> scores = {"Alice": 100, "Bob": 300, "Charlie": 200}
+    >>> top_players(scores, 1)
+    [("Alice", 100)]   # should be [("Bob", 300)]
+difficulty: easy
+tags:
+  - sort-direction
+  - reverse
+split: tune

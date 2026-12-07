@@ -1,0 +1,7 @@
+--- a/rle.py
++++ b/rle.py
+@@ -13,3 +13,4 @@
+             current = char
+             count = 1
++    runs.append((count, current))
+     return runs

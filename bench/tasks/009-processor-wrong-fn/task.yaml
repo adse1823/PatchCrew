@@ -1,0 +1,19 @@
+id: "009-processor-wrong-fn"
+title: "process deduplicates but never sorts the result"
+issue: |
+  The `process` function in `processor.py` is supposed to remove duplicates
+  from a list and then sort it, but the output is never sorted.
+
+  Examples:
+    >>> process([3, 1, 2, 1, 3])
+    [3, 1, 2]   # should be [1, 2, 3]
+
+    >>> process([5, 2, 8, 2, 5, 1])
+    [5, 2, 8, 1]   # should be [1, 2, 5, 8]
+
+  `transformer.py` already contains a `sort_items` helper.
+difficulty: medium
+tags:
+  - wrong-function-call
+  - multi-file
+split: tune

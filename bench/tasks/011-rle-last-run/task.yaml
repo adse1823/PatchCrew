@@ -1,0 +1,20 @@
+id: "011-rle-last-run"
+title: "encode silently drops the last run"
+issue: |
+  The `encode` function in `rle.py` performs run-length encoding but drops the
+  last run in every string.
+
+  Examples:
+    >>> encode("aaabbc")
+    [(3, 'a'), (2, 'b')]   # should be [(3,'a'), (2,'b'), (1,'c')]
+
+    >>> encode("a")
+    []                     # should be [(1, 'a')]
+
+    >>> encode("aaa")
+    []                     # should be [(3, 'a')]
+difficulty: medium
+tags:
+  - off-by-one
+  - loop-termination
+split: tune

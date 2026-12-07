@@ -1,0 +1,18 @@
+id: "008-palindrome-cleaned"
+title: "is_palindrome fails for strings with uppercase or spaces"
+issue: |
+  The `is_palindrome` function in `palindrome.py` claims to ignore case and
+  spaces, but it only works correctly for lowercase strings with no spaces.
+
+  Examples:
+    >>> is_palindrome("racecar")
+    True   # correct
+    >>> is_palindrome("Race car")
+    False  # should be True (cleaned: "racecar")
+    >>> is_palindrome("Racecar")
+    False  # should be True
+difficulty: easy
+tags:
+  - wrong-variable
+  - string-processing
+split: tune

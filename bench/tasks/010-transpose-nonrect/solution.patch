@@ -1,0 +1,8 @@
+--- a/matrix.py
++++ b/matrix.py
+@@ -6,4 +6,4 @@
+     for i in range(rows):
+         for j in range(cols):
+-            result[i][j] = matrix[j][i]
++            result[j][i] = matrix[i][j]
+     return result

@@ -1,0 +1,12 @@
+--- a/processor.py
++++ b/processor.py
+@@ -1,6 +1,6 @@
+-from transformer import deduplicate
++from transformer import deduplicate, sort_items
+
+
+ def process(items):
+     """Remove duplicates from items and return them sorted."""
+     unique = deduplicate(items)
+-    return deduplicate(unique)
++    return sort_items(unique)

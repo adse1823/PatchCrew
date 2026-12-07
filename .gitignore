@@ -1,0 +1,13 @@
+.env
+bench/results/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.log
+.pytest_cache/
+traces/
+results/
