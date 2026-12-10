@@ -1,0 +1,8 @@
+id: "017-flatten-missing-extend"
+title: "flatten silently drops nested items"
+difficulty: hard
+tags: [return-value, recursion]
+split: tune
+issue: |
+  flatten([1, [2, 3], 4]) returns [1, 4] instead of [1, 2, 3, 4]. Items inside
+  nested lists are silently dropped.

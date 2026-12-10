@@ -1,0 +1,9 @@
+id: "020-exception-type-mismatch"
+title: "process_student raises TypeError instead of ValueError for bad input"
+difficulty: hard
+tags: [exception-handling, wrong-exception-type]
+split: heldout
+issue: |
+  process_student(-1, 50) raises TypeError instead of ValueError. The API
+  contract says invalid input should raise ValueError, but callers are getting
+  TypeError with messages like "age cannot be negative".

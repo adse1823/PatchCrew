@@ -1,0 +1,9 @@
+id: "016-binary-search-boundary"
+title: "Binary search misses last candidate"
+difficulty: hard
+tags: [off-by-one, loop-condition]
+split: tune
+issue: |
+  binary_search is unreliable — it returns -1 (not found) for some values that
+  are definitely in the array. Example: binary_search([1, 3, 5, 7, 9], 9)
+  returns -1 instead of 4.

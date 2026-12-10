@@ -1,0 +1,8 @@
+id: "025-tax-wrong-precision"
+title: "calculate_tax returns wrong amount for fractional results"
+difficulty: hard
+tags: [rounding, precision, multi-file]
+split: heldout
+issue: |
+  calculate_tax gives wrong results for some inputs — the cents are off.
+  For example, calculate_tax(10.00, 15) returns "$2.00" instead of "$1.50".

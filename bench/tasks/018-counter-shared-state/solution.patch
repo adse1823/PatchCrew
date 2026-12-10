@@ -1,0 +1,9 @@
+--- a/counter.py
++++ b/counter.py
+@@ -2,7 +2,7 @@ class Counter:
+     """A counter that tracks the running value after each increment."""
+-    history = []
+
+     def __init__(self, start=0):
+         self.value = start
++        self.history = []

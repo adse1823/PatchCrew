@@ -1,0 +1,6 @@
+--- a/flatten.py
++++ b/flatten.py
+@@ -4,7 +4,7 @@ def flatten(nested):
+         if isinstance(item, list):
+-            flatten(item)
++            result.extend(flatten(item))

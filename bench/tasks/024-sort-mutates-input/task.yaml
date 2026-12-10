@@ -1,0 +1,8 @@
+id: "024-sort-mutates-input"
+title: "sort_students modifies the caller's list"
+difficulty: hard
+tags: [mutation, in-place-sort, side-effects]
+split: heldout
+issue: |
+  After calling sort_students, the original list passed in has been reordered.
+  The function should return a sorted copy and leave the input unchanged.

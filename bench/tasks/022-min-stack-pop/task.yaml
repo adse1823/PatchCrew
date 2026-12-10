@@ -1,0 +1,8 @@
+id: "022-min-stack-pop"
+title: "MinStack.get_min returns wrong value after popping duplicate minimums"
+difficulty: hard
+tags: [off-by-one, duplicate-handling, stack]
+split: tune
+issue: |
+  MinStack.get_min() returns the wrong value after certain push/pop sequences.
+  The stack loses track of the minimum when elements are popped.

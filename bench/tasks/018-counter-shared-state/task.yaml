@@ -1,0 +1,10 @@
+id: "018-counter-shared-state"
+title: "Counter history is shared across all instances"
+difficulty: hard
+tags: [class-attribute, instance-attribute, shared-state]
+split: tune
+issue: |
+  Counter instances seem to bleed state into each other. Creating a fresh
+  Counter after using another one gives the new counter a non-empty history.
+  c2 = Counter() should always start clean, but c2.get_history() returns data
+  from previous counters.

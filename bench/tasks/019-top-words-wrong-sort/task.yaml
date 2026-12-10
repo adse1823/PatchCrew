@@ -1,0 +1,9 @@
+id: "019-top-words-wrong-sort"
+title: "top_n_words returns words in alphabetical order instead of by frequency"
+difficulty: hard
+tags: [wrong-sort-key, multi-file]
+split: tune
+issue: |
+  top_n_words returns words in the wrong order — sorted alphabetically instead
+  of by frequency. For "the cat sat on the mat the", "the" appears 3 times and
+  should be first, but "cat" is returned first instead.

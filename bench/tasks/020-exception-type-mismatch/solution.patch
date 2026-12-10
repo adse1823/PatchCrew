@@ -1,0 +1,6 @@
+--- a/validator.py
++++ b/validator.py
+@@ -27,5 +27,5 @@ def process_student(age, score):
+     except ValidationError as e:
+-        raise TypeError(str(e))
++        raise ValueError(str(e))

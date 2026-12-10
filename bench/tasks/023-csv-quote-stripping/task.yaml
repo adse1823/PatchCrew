@@ -1,0 +1,9 @@
+id: "023-csv-quote-stripping"
+title: "CSV parser leaves quote characters inside field values"
+difficulty: hard
+tags: [parser, string-processing, quotes]
+split: tune
+issue: |
+  parse_csv_line returns field values with the surrounding double-quote
+  characters still attached. A field that should be hello comes back as
+  "hello" (with the quotes included).

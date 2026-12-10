@@ -1,0 +1,9 @@
+id: "021-anagram-groups"
+title: "group_anagrams splits some anagram groups incorrectly"
+difficulty: hard
+tags: [wrong-key, set-semantics, grouping]
+split: tune
+issue: |
+  group_anagrams is not grouping all anagrams together correctly. Some words
+  that are definitely anagrams of each other end up in separate groups, and
+  some words that are not anagrams get placed in the same group.
