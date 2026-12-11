@@ -33,6 +33,11 @@ from patchcrew.tracing import NullTracer, Tracer
 
 _AGENTS = {
     "stage1": "patchcrew.agents.stage1",
+    "stage2": "patchcrew.agents.stage2",
+    "stage3": "patchcrew.agents.stage3",
+    "stage4": "patchcrew.agents.stage4",
+    "stage4b": "patchcrew.agents.stage4b",
+    "stage5": "patchcrew.agents.stage5",
 }
 
 def _load_agent_run(name: str):
@@ -54,10 +59,15 @@ def _make_agent(agent_name: str, trace_path: Path | None = None):
     Returns an AgentFn that runs the chosen agent implementation.
     trace_path is written outside the sandbox so it survives sandbox cleanup.
     """
+    import os
     agent_run = _load_agent_run(agent_name)
+    provider = os.environ.get("PATCHCREW_PROVIDER", "anthropic")
 
     def agent(work_dir: Path, issue: str) -> None:
-        budget = Budget(max_steps=20, max_cost_usd=1.00, max_seconds=180.0)
+        if provider == "ollama":
+            budget = Budget(max_steps=20, max_cost_usd=999.0, max_seconds=600.0)
+        else:
+            budget = Budget(max_steps=20, max_cost_usd=1.00, max_seconds=180.0)
         if trace_path:
             with Tracer(trace_path) as tracer:
                 agent_run(work_dir, issue, budget=budget, tracer=tracer)
@@ -170,15 +180,15 @@ def main() -> None:
     p_run = sub.add_parser("run", help="Run agent on a single task")
     p_run.add_argument("task", help="Task ID, e.g. 001-top-n-off-by-one")
     p_run.add_argument("-v", "--verbose", action="store_true", help="Print hidden test output")
-    p_run.add_argument("--agent", choices=list(_AGENTS), default="stage1",
-                       help="Agent implementation to use (default: stage1)")
+    p_run.add_argument("--agent", choices=list(_AGENTS), default="stage5",
+                       help="Agent implementation to use (default: stage2)")
     p_run.add_argument("--no-trace", action="store_true", help="Disable trace file")
 
     p_bench = sub.add_parser("bench", help="Run agent on all (or split) tasks")
     p_bench.add_argument("--split", choices=["tune", "heldout"], default=None)
     p_bench.add_argument("--repeats", type=int, default=1)
-    p_bench.add_argument("--agent", choices=list(_AGENTS), default="stage1",
-                         help="Agent implementation to use (default: stage1)")
+    p_bench.add_argument("--agent", choices=list(_AGENTS), default="stage5",
+                         help="Agent implementation to use (default: stage2)")
     p_bench.add_argument("--json-out", metavar="FILE", help="Save results as JSON")
     p_bench.add_argument("--no-trace", action="store_true")
 
